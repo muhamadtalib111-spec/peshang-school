@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="25%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="96" fill="url(#glow)"/>
+  <circle cx="256" cy="264" r="176" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.26" stroke-width="6"/>
+  <!-- Flag pole & Kurdistan flag -->
+  <rect x="251" y="128" width="10" height="56" rx="4" fill="#f1f5f9"/>
+  <rect x="261" y="128" width="52" height="14" fill="#ef4444"/>
+  <rect x="261" y="142" width="52" height="14" fill="#ffffff"/>
+  <rect x="261" y="156" width="52" height="14" fill="#16a34a"/>
+  <circle cx="287" cy="149" r="7" fill="#facc15"/>
+  <!-- School building -->
+  <rect x="166" y="258" width="180" height="102" rx="14" fill="#ffffff"/>
+  <polygon points="144,262 256,174 368,262" fill="#f97316"/>
+  <polygon points="184,230 256,174 328,230" fill="#fb923c" fill-opacity="0.45"/>
+  <!-- Clock emblem -->
+  <circle cx="256" cy="234" r="24" fill="#ffffff" stroke="#f59e0b" stroke-width="6"/>
+  <line x1="256" y1="234" x2="256" y2="220" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="256" y1="234" x2="268" y2="234" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Door -->
+  <path d="M232 360 v-42 a24 24 0 0 1 48 0 v42 z" fill="#2563eb"/>
+  <!-- Windows -->
+  <rect x="186" y="282" width="34" height="34" rx="7" fill="#0ea5e9"/>
+  <rect x="292" y="282" width="34" height="34" rx="7" fill="#0ea5e9"/>
+  <!-- Ground bar -->
+  <rect x="134" y="356" width="244" height="20" rx="10" fill="#ffffff"/>
+</svg>

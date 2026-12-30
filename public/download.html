@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ڕوانگە" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>دابەزاندنی ئەپی ڕوانگەی بنەڕەتی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg,#EEF4FF 0%,#F8FAFC 100%); padding: 16px 16px max(24px,env(safe-area-inset-bottom)); color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 26px; padding: 22px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 12px 28px -10px rgba(15,23,42,.1); }
+    .logo { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 10px; display: block; box-shadow: 0 6px 16px -6px rgba(37,99,235,.4); }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+    p { margin: 0 0 14px; font-size: 13px; color: #475569; line-height: 1.7; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px 16px; border-radius: 14px; border: none; background: linear-gradient(135deg,#2563eb,#4f46e5); color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; margin-bottom: 9px; }
+    .btn-green { background: linear-gradient(135deg,#10b981,#059669); }
+    .btn-ghost { background: #f8fafc; color: #334155; border: 1px solid #e2e8f0; }
+    .divider { border: none; border-top: 1px solid #e2e8f0; margin: 14px 0; }
+    .tabs { display: flex; gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 13px; margin-bottom: 10px; }
+    .tab-btn { flex: 1; padding: 8px 6px; border-radius: 9px; border: none; background: transparent; color: #475569; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .tab-btn.active { background: #fff; color: #2563eb; box-shadow: 0 2px 6px rgba(15,23,42,.06); }
+    .guide { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; text-align: right; font-size: 12px; line-height: 2; color: #334155; margin-bottom: 10px; }
+    .section-lbl { font-size: 12px; font-weight: 800; color: #1e293b; text-align: right; margin: 0 0 8px; }
+    .meta { font-size: 11px; color: #64748b; margin-top: 4px; line-height: 1.65; }
+    .toast { display: none; margin-bottom: 10px; padding: 8px 12px; border-radius: 12px; background: #dcfce7; border: 1px solid #86efac; color: #166534; font-size: 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="./pwa-192x192.png" alt="ڕوانگەی بنەڕەتی" />
+    <h1>ڕوانگەی بنەڕەتی</h1>
+    <p>ئەپەکە بە ئایکۆن لەسەر <b>ئایفۆن</b>، <b>ئەندرۆید</b> یان <b>کۆمپیوتەر</b> دابمەزرێنە و تەنانەت بە بێ ئینتەرنێتیش بەکاری بهێنە:</p>
+
+    <div id="dlToast" class="toast"></div>
+    <button type="button" id="directInstallBtn" class="btn btn-green" style="display:none;" onclick="installAppNow()">⬇️ دابەزاندنی ڕاستەوخۆی ئەپ</button>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn" id="tabIos" onclick="showTab('ios')">ئایفۆن</button>
+      <button type="button" class="tab-btn" id="tabAndroid" onclick="showTab('android')">ئەندرۆید</button>
+      <button type="button" class="tab-btn" id="tabDesktop" onclick="showTab('desktop')">کۆمپیوتەر</button>
+    </div>
+    <div id="guideBox" class="guide"></div>
+
+    <a class="btn" href="./">کردنەوەی ئەپڵیکەیشنەکە</a>
+
+    <hr class="divider" />
+    <div class="section-lbl">فایلەکانی بڵاوکردنەوە لە Netlify</div>
+    <a class="btn btn-green" href="/rwangay_netlify.zip" download="rwangay_netlify.zip">داونلۆدی ZIP بۆ Netlify (rwangay_netlify.zip)</a>
+    <a class="btn btn-ghost" href="/rwangay_bunarat.html" download="index.html">داونلۆدی فایلی index.html</a>
+    <div class="meta">فایلی ZIP هەموو فایلەکانی دۆخی بێ ئینتەرنێت و دامەزراندنی تێدایە (<b>index.html</b>، <b>sw.js</b>، <b>manifest.webmanifest</b> و ئایکۆنەکان) و ڕاستەوخۆ ڕایبکێشە بۆ ناو بەشی <b>Drop files to deploy</b> لە Netlify.</div>
+  </div>
+
+  <script>
+    let deferredPrompt = null;
+    function detectDevice() {
+      const ua = (navigator.userAgent || '').toLowerCase();
+      if (/iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+      if (/android/.test(ua)) return 'android';
+      return 'desktop';
+    }
+    function showToast(msg) {
+      const el = document.getElementById('dlToast');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+    function showTab(dev) {
+      const d = (dev === 'ios' || dev === 'android' || dev === 'desktop') ? dev : detectDevice();
+      document.getElementById('tabIos').classList.toggle('active', d === 'ios');
+      document.getElementById('tabAndroid').classList.toggle('active', d === 'android');
+      document.getElementById('tabDesktop').classList.toggle('active', d === 'desktop');
+      const box = document.getElementById('guideBox');
+      if (d === 'ios') {
+        box.innerHTML = '<b>بۆ ئایفۆن و ئایپاد (Safari):</b><br>1. ئەگەر لینکەکە لە واتسئەپ یان تێلێگرام کراوەتەوە، سەرەتا لە <b>Safari</b> بیکەرەوە.<br>2. دوگمەی <b>Share (هاوبەشکردن ⬆️)</b> لە خوارەوە دابگرە.<br>3. <b>Add to Home Screen</b> هەڵبژێرە.<br>4. لە سەرەوە <b>Add</b> دابگرە تا ئایکۆنی ئەپەکە دابنرێت.';
+      } else if (d === 'android') {
+        box.innerHTML = '<b>بۆ ئەندرۆید (Chrome):</b><br>1. دوگمەی سەوزی <b>دابەزاندنی ڕاستەوخۆ</b> لە سەرەوە دابگرە (ئەگەر دیار بوو).<br>2. یان لە <b>Chrome</b> سێ خاڵەکەی سەرەوە (<b>⋮</b>) دابگرە.<br>3. <b>Install app</b> یان <b>Add to Home screen</b> هەڵبژێرە و <b>Install</b> دابگرە.';
+      } else {
+        box.innerHTML = '<b>بۆ کۆمپیوتەر (Windows / macOS):</b><br>1. لە <b>Chrome</b> یان <b>Edge</b> دوگمەی سەوزی <b>دابەزاندنی ڕاستەوخۆ</b> یان ئایکۆنی دامەزراندن (<b>⬇️</b>) لە لای ڕاستی لینکەکە دابگرە.<br>2. <b>Install</b> دابگرە تا ئەپی <b>ڕوانگەی بنەڕەتی</b> وەک ئەپ دابنرێت.<br>3. لە <b>macOS (Safari)</b>: لە مێنیوی سەرەوە <b>File → Add to Dock</b> هەڵبژێرە.';
+      }
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('directInstallBtn').style.display = 'inline-flex';
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      document.getElementById('directInstallBtn').style.display = 'none';
+      showToast('📲 ئەپی ڕوانگەی بنەڕەتی بە سەرکەوتوویی دامەزرا');
+    });
+    async function installAppNow() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const ch = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('directInstallBtn').style.display = 'none';
+      if (ch && ch.outcome === 'accepted') {
+        showToast('📲 ئەپی ڕوانگەی بنەڕەتی بە سەرکەوتوویی دامەزرا');
+      }
+    }
+    if ('serviceWorker' in navigator && /^https?:$/i.test(location.protocol)) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    showTab(detectDevice());
+  </script>
+</body>
+</html>
